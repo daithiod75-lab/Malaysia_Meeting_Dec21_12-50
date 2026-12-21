@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malaysia Exchange Kickoff Meeting (15 Min)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: #f0f9ff;
+            color: #0f172a;
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+        }
+        /* Smooth active card highlight for projector visibility */
+        .step-active {
+            border-color: #0284c7 !important;
+            box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.18), 0 8px 10px -6px rgba(2, 132, 199, 0.12);
+            transform: scale(1.01);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-100 selection:text-sky-900">
+
+    <!-- Top Navigation Bar (Sticky) -->
+    <header class="glass-header sticky top-0 z-40 border-b border-sky-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- Brand / Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-md shadow-sky-200 shrink-0">
+                    <i class="ph-fill ph-rocket-launch text-xl sm:text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-black text-base sm:text-xl leading-tight text-slate-900">
+                        <span class="lang-jp">マレーシア文化交流 キックオフ会議</span>
+                        <span class="lang-en">Malaysia Exchange Kickoff Meeting</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-sky-700 font-bold">
+                        <span class="lang-jp">12:50〜13:05（15分間）｜ 本番：2月22日（30分ステージ）</span>
+                        <span class="lang-en">12:50–13:05 (15 Min) | Event: Feb 22 (30-Min Stage)</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Controls: Mini Live Timer + Language Toggle -->
+            <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+                <!-- Live 15-Min Countdown Timer -->
+                <div class="hidden md:flex items-center gap-2 bg-sky-50 border border-sky-200 rounded-xl px-3 py-1.5 shadow-inner">
+                    <i class="ph-bold ph-timer text-sky-600 text-lg"></i>
+                    <span id="timer-display" class="font-mono font-black text-xl text-sky-700 w-16 text-center">15:00</span>
+                    <button onclick="toggleTimer()" id="btn-timer" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors flex items-center gap-1">
+                        <i class="ph-fill ph-play" id="icon-timer"></i>
+                        <span id="label-timer" data-jp="開始" data-en="Start">開始</span>
+                    </button>
+                    <button onclick="resetTimer()" class="p-1 rounded-lg text-slate-500 hover:text-sky-700 hover:bg-sky-100 transition-colors" title="Reset Timer">
+                        <i class="ph-bold ph-arrow-counter-clockwise"></i>
+                    </button>
+                </div>
+
+                <!-- Language Toggle Switch -->
+                <button id="btn-lang-toggle" onclick="toggleLanguage()" class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-sky-600 hover:bg-sky-700 text-white shadow-sm flex items-center gap-2">
+                    <i class="ph-bold ph-translate text-base"></i>
+                    <span id="btn-lang-label">English</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Timer Bar -->
+    <div class="md:hidden bg-white border-b border-sky-100 px-4 py-2 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <i class="ph-bold ph-timer text-sky-600"></i>
+            <span class="text-xs font-bold text-slate-600" data-jp="残り時間：" data-en="Time Left:">残り時間：</span>
+            <span id="timer-display-mobile" class="font-mono font-black text-lg text-sky-700">15:00</span>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="toggleTimer()" id="btn-timer-mobile" class="px-3 py-1 rounded-lg bg-sky-600 text-white text-xs font-bold">
+                <span data-jp="開始 / 停止" data-en="Start / Pause">開始 / 停止</span>
+            </button>
+            <button onclick="resetTimer()" class="px-2 py-1 rounded-lg bg-sky-50 text-sky-700 text-xs font-bold border border-sky-200">
+                <span data-jp="リセット" data-en="Reset">リセット</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+        <!-- Hero Goal Banner (Student-Driven Message) -->
+        <section class="bg-gradient-to-r from-sky-600 to-blue-700 text-white rounded-3xl p-5 sm:p-7 shadow-lg shadow-sky-200/60">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold">
+                        <i class="ph-fill ph-sparkle"></i>
+                        <span class="lang-jp">今日のゴール：主役はみなさんです！</span>
+                        <span class="lang-en">Today's Goal: You Are the Leaders!</span>
+                    </div>
+                    <h2 class="text-xl sm:text-3xl font-black tracking-tight">
+                        <span class="lang-jp">冬休み前に「仲間」と「つながり」を作ろう</span>
+                        <span class="lang-en">Connect as a Team Before Winter Break</span>
+                    </h2>
+                    <p class="text-sky-100 text-sm sm:text-base font-medium max-w-3xl">
+                        <span class="lang-jp">先生の作ったサイトはあくまで「ヒント（たたき台）」です。そのまま使う必要はありません。みなさんの自由な発想で、マレーシアの高校生を笑顔にする30分間を作りましょう！</span>
+                        <span class="lang-en">The website Mr. built is just a starting hint—you don't have to use it! Use your own creativity to design a 30-minute show that excites Malaysian high school students.</span>
+                    </p>
+                </div>
+                <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-4 shrink-0 text-center min-w-[180px]">
+                    <div class="text-xs font-bold text-sky-100 uppercase tracking-wider">
+                        <span class="lang-jp">次回ミーティング</span>
+                        <span class="lang-en">Next Meeting</span>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-black mt-1">
+                        <span class="lang-jp">1月14日</span>
+                        <span class="lang-en">Jan 14</span>
+                    </div>
+                    <div class="text-xs font-semibold text-sky-100 mt-0.5">
+                        <span class="lang-jp">Classiで案を提出</span>
+                        <span class="lang-en">Submit via Classi</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 15-Minute Visual Timeline Bar -->
+        <div class="bg-white rounded-2xl border border-sky-200 p-4 shadow-sm">
+            <div class="flex justify-between text-xs font-bold text-sky-900 mb-2">
+                <span>12:50</span>
+                <span data-jp="15分間スケジュール（クリックで強調表示）" data-en="15-Min Schedule (Click a card to highlight)">15分間スケジュール（クリックで強調表示）</span>
+                <span>13:05</span>
+            </div>
+            <div class="w-full h-4 bg-sky-100 rounded-full overflow-hidden flex gap-1 p-0.5">
+                <div onclick="highlightStep(1)" class="w-[20%] bg-sky-400 hover:opacity-80 rounded-l-full cursor-pointer transition-all" title="Step 1: 3 min"></div>
+                <div onclick="highlightStep(2)" class="w-[20%] bg-blue-500 hover:opacity-80 cursor-pointer transition-all" title="Step 2: 3 min"></div>
+                <div onclick="highlightStep(3)" class="w-[26.6%] bg-cyan-500 hover:opacity-80 cursor-pointer transition-all" title="Step 3: 4 min"></div>
+                <div onclick="highlightStep(4)" class="w-[33.4%] bg-indigo-600 hover:opacity-80 rounded-r-full cursor-pointer transition-all" title="Step 4: 5 min"></div>
+            </div>
+            <div class="flex justify-between text-[11px] font-bold text-slate-500 mt-2">
+                <span class="text-sky-600">① 3m</span>
+                <span class="text-blue-600">② 3m</span>
+                <span class="text-cyan-600">③ 4m</span>
+                <span class="text-indigo-600">④ 5m</span>
+            </div>
+        </div>
+
+        <!-- 4-Step Meeting Agenda Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+            <!-- STEP 1 -->
+            <div id="step-card-1" onclick="highlightStep(1)" class="bg-white rounded-3xl border-2 border-sky-100 p-6 transition-all cursor-pointer hover:border-sky-300">
+                <div class="flex items-center justify-between gap-3 mb-4">
+                    <span class="px-3.5 py-1 rounded-full bg-sky-100 text-sky-800 text-xs sm:text-sm font-black">
+                        12:50 – 12:53 (3 min)
+                    </span>
+                    <div class="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center shadow-sm">
+                        <i class="ph-bold ph-hand-waving text-xl"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-3">
+                    <span class="lang-jp">① はじめまして！自己紹介</span>
+                    <span class="lang-en">1. Quick Icebreaker</span>
+                </h3>
+                <p class="text-sm sm:text-base text-slate-600 mb-4 font-medium">
+                    <span class="lang-jp">まだ話したことがないメンバーも多いと思います。1人20秒で以下の3つをシェアしましょう！</span>
+                    <span class="lang-en">Since we're meeting for the first time, take 20 seconds each to share these 3 things:</span>
+                </p>
+                <ul class="space-y-2.5 text-sm sm:text-base font-bold text-slate-800 bg-sky-50/70 p-4 rounded-2xl border border-sky-100">
+                    <li class="flex items-center gap-2.5">
+                        <i class="ph-fill ph-check-circle text-sky-500 text-lg shrink-0"></i>
+                        <span class="lang-jp">名前・クラス</span>
+                        <span class="lang-en">Name & Class</span>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <i class="ph-fill ph-check-circle text-sky-500 text-lg shrink-0"></i>
+                        <span class="lang-jp">部活・得意なこと・好きなこと</span>
+                        <span class="lang-en">Club, talent, or hobby</span>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <i class="ph-fill ph-check-circle text-sky-500 text-lg shrink-0"></i>
+                        <span class="lang-jp">マレーシアでやってみたいこと（一言）</span>
+                        <span class="lang-en">One thing you want to try in Malaysia</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- STEP 2 -->
+            <div id="step-card-2" onclick="highlightStep(2)" class="bg-white rounded-3xl border-2 border-sky-100 p-6 transition-all cursor-pointer hover:border-blue-300">
+                <div class="flex items-center justify-between gap-3 mb-4">
+                    <span class="px-3.5 py-1 rounded-full bg-blue-100 text-blue-800 text-xs sm:text-sm font-black">
+                        12:53 – 12:56 (3 min)
+                    </span>
+                    <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm">
+                        <i class="ph-bold ph-laptop text-xl"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-3">
+                    <span class="lang-jp">② ミッション＆参考サイト紹介</span>
+                    <span class="lang-en">2. Mission & Reference Web App</span>
+                </h3>
+                <p class="text-sm sm:text-base text-slate-600 mb-4 font-medium">
+                    <span class="lang-jp">2月22日の本番は<strong>30分間</strong>。参考用に作ったプランナーアプリを見せますが、これは<strong>「アイデアの一例」</strong>です。</span>
+                    <span class="lang-en">On Feb 22 we have <strong>30 minutes</strong>. Here is a planner app I built as just <strong>one example</strong> of what's possible.</span>
+                </p>
+                <div class="space-y-2.5 text-sm sm:text-base text-slate-800 bg-blue-50/70 p-4 rounded-2xl border border-blue-100">
+                    <div class="font-bold text-blue-900 flex items-center gap-2">
+                        <i class="ph-fill ph-lightbulb text-blue-600 text-lg"></i>
+                        <span class="lang-jp">サイトに載っている例（「祭りと調和」案）：</span>
+                        <span class="lang-en">What's in the sample app ("Matsuri & Harmony"):</span>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        <span class="lang-jp">入場 → 武道＆巨大書道 → ジェスチャー〇✕クイズ → じゃんけん列車 → ソーラン節 → 記念撮影</span>
+                        <span class="lang-en">Entrance → Martial Arts & Calligraphy → Gesture O/X Quiz → Janken Train → Soran Bushi → Group Photo</span>
+                    </p>
+                    <p class="text-xs sm:text-sm font-bold text-blue-700 pt-1">
+                        <span class="lang-jp">※ 変えてもOK！全部作り直してもOK！</span>
+                        <span class="lang-en">* Feel free to remix it or replace it completely!</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div id="step-card-3" onclick="highlightStep(3)" class="bg-white rounded-3xl border-2 border-sky-100 p-6 transition-all cursor-pointer hover:border-cyan-300">
+                <div class="flex items-center justify-between gap-3 mb-4">
+                    <span class="px-3.5 py-1 rounded-full bg-cyan-100 text-cyan-800 text-xs sm:text-sm font-black">
+                        12:56 – 13:00 (4 min)
+                    </span>
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500 text-white flex items-center justify-center shadow-sm">
+                        <i class="ph-bold ph-chats-circle text-xl"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-3">
+                    <span class="lang-jp">③ ファーストインプレッション＆ブレスト</span>
+                    <span class="lang-en">3. First Impressions & Brainstorm</span>
+                </h3>
+                <p class="text-sm sm:text-base text-slate-600 mb-4 font-medium">
+                    <span class="lang-jp">今すぐ決めなくて大丈夫！ペアやグループで思ったことを自由につぶやいてみましょう。</span>
+                    <span class="lang-en">No need to decide today! Just share quick reactions with the group:</span>
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-bold">
+                    <div class="bg-cyan-50/70 p-3.5 rounded-2xl border border-cyan-100 text-slate-800">
+                        <span class="text-cyan-700 block text-xs uppercase mb-1">Question 1</span>
+                        <span class="lang-jp">「参考案の中で、楽しそう・やってみたいものは？」</span>
+                        <span class="lang-en">"Which part of the sample looks fun to you?"</span>
+                    </div>
+                    <div class="bg-cyan-50/70 p-3.5 rounded-2xl border border-cyan-100 text-slate-800">
+                        <span class="text-cyan-700 block text-xs uppercase mb-1">Question 2</span>
+                        <span class="lang-jp">「他にマレーシアの人に伝えたい日本文化はある？」</span>
+                        <span class="lang-en">"What OTHER Japanese culture should we show?"</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 4 -->
+            <div id="step-card-4" onclick="highlightStep(4)" class="bg-white rounded-3xl border-2 border-indigo-200 p-6 transition-all cursor-pointer hover:border-indigo-400">
+                <div class="flex items-center justify-between gap-3 mb-4">
+                    <span class="px-3.5 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs sm:text-sm font-black">
+                        13:00 – 13:05 (5 min)
+                    </span>
+                    <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+                        <i class="ph-bold ph-paper-plane-tilt text-xl"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-3">
+                    <span class="lang-jp">④ アクション：LINEグループ＆冬休みの宿題</span>
+                    <span class="lang-en">4. Action: LINE Group & Winter Break Plan</span>
+                </h3>
+                <div class="space-y-3">
+                    <!-- LINE Group -->
+                    <div class="flex items-start gap-3 bg-emerald-50 border border-emerald-200 p-3.5 rounded-2xl">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                            <i class="ph-fill ph-chat-teardrop-dots text-lg"></i>
+                        </div>
+                        <div class="text-sm">
+                            <div class="font-black text-emerald-900">
+                                <span class="lang-jp">今この場でLINEグループを作る！</span>
+                                <span class="lang-en">Create a LINE Group Right Now!</span>
+                            </div>
+                            <div class="text-emerald-800 font-medium mt-0.5">
+                                <span class="lang-jp">冬休み（12/22〜1/5）中も生徒同士で自由にアイデアを話し合えるようにしましょう。</span>
+                                <span class="lang-en">Use it to talk privately and share ideas over winter break (Dec 22 – Jan 5).</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Classi Deadline -->
+                    <div class="flex items-start gap-3 bg-indigo-50 border border-indigo-200 p-3.5 rounded-2xl">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
+                            <i class="ph-fill ph-calendar-check text-lg"></i>
+                        </div>
+                        <div class="text-sm">
+                            <div class="font-black text-indigo-900">
+                                <span class="lang-jp">提出期限：1月14日（次回ミーティング）</span>
+                                <span class="lang-en">Deadline: Jan 14 (Next Group Meeting)</span>
+                            </div>
+                            <div class="text-indigo-800 font-medium mt-0.5">
+                                <span class="lang-jp">まとまった案（メモやスライド、簡単なタイムテーブル）は<strong>Classi</strong>で先生に送ってください。</span>
+                                <span class="lang-en">Share your group's draft plan (notes, slides, or timeline) with me via <strong>Classi</strong>.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Extra Japanese Culture Ideas Section (Spark Alternatives!) -->
+        <section class="bg-white rounded-3xl border border-sky-200 p-6 sm:p-7 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-black text-slate-900 flex items-center gap-2">
+                        <i class="ph-fill ph-sparkle text-sky-500 text-2xl"></i>
+                        <span class="lang-jp">他の日本文化アイデア集（ブレストのヒント）</span>
+                        <span class="lang-en">More Japanese Culture Ideas (To Spark Alternatives)</span>
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">
+                        <span class="lang-jp">参考サイトの案以外に、こんな企画もマレーシアの高校生に大人気です！</span>
+                        <span class="lang-en">Besides the sample website, these interactive ideas are also huge hits with Malaysian teens:</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Idea 1 -->
+                <div class="bg-sky-50/60 border border-sky-100 rounded-2xl p-4 hover:border-sky-300 transition-colors">
+                    <div class="text-2xl mb-2">🎎</div>
+                    <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">
+                        <span class="lang-jp">けん玉・あやとり・紙飛行機</span>
+                        <span class="lang-en">Kendama / Traditional Toys</span>
+                    </h4>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                        <span class="lang-jp">ステージで技を見せたあと、現地生徒と「けん玉チャレンジ」や紙飛行機飛距離対決！</span>
+                        <span class="lang-en">Quick trick showcase, then invite Malaysian students up for a Kendama or paper-airplane distance contest!</span>
+                    </p>
+                </div>
+
+                <!-- Idea 2 -->
+                <div class="bg-sky-50/60 border border-sky-100 rounded-2xl p-4 hover:border-sky-300 transition-colors">
+                    <div class="text-2xl mb-2">🎵</div>
+                    <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">
+                        <span class="lang-jp">アニメ・J-POP イントロクイズ</span>
+                        <span class="lang-en">Anime / J-POP Music Quiz</span>
+                    </h4>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                        <span class="lang-jp">マレーシアでもアニメは大人気！曲当てクイズや簡単なTikTokダンスを一緒に踊る企画。</span>
+                        <span class="lang-en">Anime is massive in Malaysia! Run a "Guess the Opening Song" quiz or dance a trendy J-POP chorus together.</span>
+                    </p>
+                </div>
+
+                <!-- Idea 3 -->
+                <div class="bg-sky-50/60 border border-sky-100 rounded-2xl p-4 hover:border-sky-300 transition-colors">
+                    <div class="text-2xl mb-2">🏃</div>
+                    <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">
+                        <span class="lang-jp">日本の「学校の一日」劇</span>
+                        <span class="lang-en">"Day in Japanese School" Skit</span>
+                    </h4>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                        <span class="lang-jp">掃除の時間、給食、部活など、日本の高校生活を面白おかしくミニ劇で紹介。</span>
+                        <span class="lang-en">A funny short skit showing cleaning time, school lunch, or club life—then compare with Malaysian schools!</span>
+                    </p>
+                </div>
+
+                <!-- Idea 4 -->
+                <div class="bg-sky-50/60 border border-sky-100 rounded-2xl p-4 hover:border-sky-300 transition-colors">
+                    <div class="text-2xl mb-2">🏃‍♂️</div>
+                    <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">
+                        <span class="lang-jp">ラジオ体操 ＋ 盆踊り</span>
+                        <span class="lang-en">Radio Taiso + Bon Odori</span>
+                    </h4>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                        <span class="lang-jp">英語不要！音楽に合わせて全員でユニークなラジオ体操や盆踊りを体験するアイスブレイク。</span>
+                        <span class="lang-en">Zero English needed! Get the whole gym moving together with Japan's iconic morning stretch or a simple Bon Odori.</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-sky-100 py-5 px-4 text-center text-xs font-semibold text-slate-500">
+        <span class="lang-jp">冬休み明けの1月14日に、みなさんのアイデアを聞くのを楽しみにしています！ 🇯🇵 🤝 🇲🇾</span>
+        <span class="lang-en">Looking forward to hearing your team's ideas on January 14! 🇯🇵 🤝 🇲🇾</span>
+    </footer>
+
+    <script>
+        // --- STATE ---
+        let currentLang = 'jp'; // Starts in Japanese for the student meeting, toggleable to English
+        let timeLeft = 15 * 60; // 15 minutes in seconds
+        let timerInterval = null;
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            applyLanguage();
+            updateTimerUI();
+            highlightStep(1);
+        });
+
+        // --- LANGUAGE TOGGLE ---
+        function toggleLanguage() {
+            currentLang = (currentLang === 'jp') ? 'en' : 'jp';
+            applyLanguage();
+        }
+
+        function applyLanguage() {
+            const btnLabel = document.getElementById('btn-lang-label');
+            if (currentLang === 'jp') {
+                btnLabel.textContent = 'English';
+                document.documentElement.lang = 'ja';
+            } else {
+                btnLabel.textContent = '日本語';
+                document.documentElement.lang = 'en';
+            }
+
+            // Toggle .lang-jp / .lang-en
+            document.querySelectorAll('.lang-jp').forEach(el => {
+                el.style.display = (currentLang === 'jp') ? '' : 'none';
+            });
+            document.querySelectorAll('.lang-en').forEach(el => {
+                el.style.display = (currentLang === 'en') ? '' : 'none';
+            });
+
+            // Toggle data-jp / data-en
+            document.querySelectorAll('[data-jp]').forEach(el => {
+                el.textContent = (currentLang === 'jp') ? el.getAttribute('data-jp') : el.getAttribute('data-en');
+            });
+
+            // Update timer button text if running
+            const labelTimer = document.getElementById('label-timer');
+            if (labelTimer) {
+                if (timerInterval) {
+                    labelTimer.textContent = (currentLang === 'jp') ? '停止' : 'Pause';
+                } else {
+                    labelTimer.textContent = (currentLang === 'jp') ? '開始' : 'Start';
+                }
+            }
+        }
+
+        // --- STEP HIGHLIGHTING (FOR PROJECTOR FOCUS) ---
+        function highlightStep(stepNum) {
+            [1, 2, 3, 4].forEach(n => {
+                const card = document.getElementById(`step-card-${n}`);
+                if (card) {
+                    card.classList.remove('step-active');
+                }
+            });
+            const activeCard = document.getElementById(`step-card-${stepNum}`);
+            if (activeCard) {
+                activeCard.classList.add('step-active');
+            }
+        }
+
+        // --- 15-MINUTE COUNTDOWN TIMER ---
+        function toggleTimer() {
+            const icon = document.getElementById('icon-timer');
+            const label = document.getElementById('label-timer');
+            const btn = document.getElementById('btn-timer');
+
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                if (icon) icon.className = 'ph-fill ph-play';
+                if (label) label.textContent = (currentLang === 'jp') ? '開始' : 'Start';
+                if (btn) btn.className = 'px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors flex items-center gap-1';
+            } else {
+                timerInterval = setInterval(() => {
+                    if (timeLeft > 0) {
+                        timeLeft--;
+                        updateTimerUI();
+                    } else {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                    }
+                }, 1000);
+                if (icon) icon.className = 'ph-fill ph-pause';
+                if (label) label.textContent = (currentLang === 'jp') ? '停止' : 'Pause';
+                if (btn) btn.className = 'px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-colors flex items-center gap-1';
+            }
+        }
+
+        function resetTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            timeLeft = 15 * 60;
+            updateTimerUI();
+            const icon = document.getElementById('icon-timer');
+            const label = document.getElementById('label-timer');
+            const btn = document.getElementById('btn-timer');
+            if (icon) icon.className = 'ph-fill ph-play';
+            if (label) label.textContent = (currentLang === 'jp') ? '開始' : 'Start';
+            if (btn) btn.className = 'px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-colors flex items-center gap-1';
+        }
+
+        function updateTimerUI() {
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+            const desktopDisplay = document.getElementById('timer-display');
+            const mobileDisplay = document.getElementById('timer-display-mobile');
+
+            if (desktopDisplay) {
+                desktopDisplay.textContent = formatted;
+                desktopDisplay.className = (timeLeft <= 60)
+                    ? 'font-mono font-black text-xl text-rose-600 animate-pulse w-16 text-center'
+                    : 'font-mono font-black text-xl text-sky-700 w-16 text-center';
+            }
+            if (mobileDisplay) {
+                mobileDisplay.textContent = formatted;
+                mobileDisplay.className = (timeLeft <= 60)
+                    ? 'font-mono font-black text-lg text-rose-600 animate-pulse'
+                    : 'font-mono font-black text-lg text-sky-700';
+            }
+        }
+    </script>
+</body>
+</html>
